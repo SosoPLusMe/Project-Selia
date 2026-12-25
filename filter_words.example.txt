@@ -1,0 +1,23 @@
+# Any answer, or chat message that would be read out, that
+# matches one of these lines is never spoken: answers become "Filtered." and
+# chat messages are skipped. One pattern per line, case doesn't matter.
+# Lines are regular expressions; \b means "word boundary", so \bcoon\b does
+# not block "raccoon". Lines starting with # are ignored. Add your own.
+
+\bn+[i1!l|]+gg+(?:a+h?|e+r+|u+h?|az|uh)?s?\b
+\bn+[i1!l|]+g+a+h?s?\b
+\bf+[a@4]+gg+(?:o+t+|e+t+|y|ie)?s?\b
+\bf+[a@4]+gs?\b
+\br+[e3]+t+[a@4]+r+d+(?:s|ed)?\b
+\btr+[a@4]+nn+(?:y|ie)s?\b
+\bsh+e+m+a+l+e+s?\b
+\bch+[i1]+n+k+s?\b
+\bsp+[i1]+c+k?s?\b
+\bk+[i1y]+k+e+s?\b
+\bw+e+t+b+a+c+k+s?\b
+\bc+o+o+n+s?\b
+\bg+o+o+k+s?\b
+\bp+[a@4]+k+[i1]+s?\b
+\bd+y+k+e+s?\b
+\bk+n+[a@4]+c+k+e+r+s?\b
+\bp+[i1]+k+e+y+s?\b

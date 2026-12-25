@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Avatar</title>
+<style>
+  /* Everything is transparent: in OBS only the model, the subtitles and the
+     question card show up. Outside OBS a checkerboard shows what's see-through. */
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+  body.checker { background: repeating-conic-gradient(#bbb 0% 25%, #eee 0% 50%) 50% / 32px 32px; }
+  canvas { display: block; position: absolute; inset: 0; transition: opacity .5s, transform .5s; }
+  .hidden canvas { opacity: 0; transform: translateY(5%); }
+  .mirror.hidden canvas { opacity: .3; transform: none; }      /* the control page still shows a ghost of her */
+
+  .caption {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    width: 86%; text-align: center; pointer-events: none;
+    font: 700 34px/1.25 "Segoe UI", Arial, sans-serif; color: #fff;
+    /* Thick dark outline so it reads on any background. */
+    text-shadow: 0 0 4px #000, 0 0 4px #000, 2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000;
+    opacity: 0; transition: opacity .25s;
+  }
+  .caption.show { opacity: 1; }
+  #subs { bottom: 4%; }
+  #question { top: 3%; font-size: 26px; font-weight: 600; }
+  #question b { color: #9fd3ff; }
+
+  .mirror .caption { font-size: 17px; width: 92%; }
+  .mirror #question { top: 84px; font-size: 14px; }
+
+  /* Only outside OBS. */
+  #hud { position: absolute; top: 8px; left: 8px; font: 12px monospace; color: #333;
+         background: rgba(255,255,255,.75); padding: 4px 6px; border-radius: 4px; }
+  #unlock { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+            font: 600 22px "Segoe UI", sans-serif; color: #fff; background: rgba(0,0,0,.45); cursor: pointer; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/web/vendor/three/build/three.module.js",
+    "three/addons/": "/web/vendor/three/addons/",
+    "@pixiv/three-vrm": "/web/vendor/three-vrm/three-vrm.module.min.js",
+    "@pixiv/three-vrm-animation": "/web/vendor/three-vrm-animation/three-vrm-animation.module.min.js"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="question" class="caption"></div>
+  <div id="subs" class="caption"></div>
+  <div id="hud" hidden></div>
+  <div id="unlock">Click anywhere to turn the sound on (OBS doesn't need this)</div>
+  <script type="module" src="/web/avatar.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Yours: secrets, settings, chats and models never go on GitHub.
+.env
+my_settings.py
+persona.txt
+filter_words.txt
+data/
+avatars/*
+!avatars/README.md
+animations/*
+!animations/README.md
+chat_history/*
+!chat_history/README.md
+
+.venv/
+__pycache__/
+*.log

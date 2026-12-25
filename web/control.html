@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control room</title>
+<link rel="stylesheet" href="/web/control.css">
+<script>document.documentElement.dataset.theme = { morning: 'morning', plain: 'plain' }[localStorage.getItem('look')] || 'snow';
+document.documentElement.classList.toggle('away', localStorage.getItem('her') === 'off');</script>
+</head>
+<body>
+
+<!-- ================= The avatar: slides in and out with the handle ================= -->
+<div class="drawer">
+<section class="stage" id="stage" aria-label="Avatar">
+  <div class="scene" aria-hidden="true">
+    <div class="window"><div class="sky"><i class="snow far"></i><i class="snow near"></i></div></div>
+    <svg id="lights" viewBox="0 0 600 90" preserveAspectRatio="none"></svg>
+  </div>
+  <div id="her"></div>
+  <div class="stage-top">
+    <div class="who">
+      <h1 data-name>Selia</h1>
+      <p id="status" role="status">Connecting…</p>
+    </div>
+    <button id="hide" aria-pressed="false" title="Take the avatar off the stream. The voice goes on">Hide</button>
+    <button id="skip" title="Cut off this line">Skip</button>
+    <button id="pause" aria-pressed="false" title="Stop answering chat for now">Pause</button>
+  </div>
+  <div class="desk">
+    <div class="quick" id="quick" role="group" aria-label="Quick moves"></div>
+    <form id="sayForm" class="row">
+      <input id="sayText" aria-label="Line to say on stream" placeholder="Say this on stream…" maxlength="600">
+      <button class="live">Say it</button>
+    </form>
+  </div>
+</section>
+<button id="pull" aria-controls="stage"><i class="arrow" aria-hidden="true"></i><span data-name>Selia</span></button>
+</div>
+
+<!-- ================= Everything else ================= -->
+<div class="side">
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-voice" aria-controls="page-voice">Voice</button>
+    <button role="tab" id="tab-chat" aria-controls="page-chat">Chat</button>
+    <button role="tab" id="tab-moves" aria-controls="page-moves">Moves</button>
+    <button role="tab" id="tab-memory" aria-controls="page-memory">Memory</button>
+    <button role="tab" id="tab-settings" aria-controls="page-settings">Settings</button>
+  </nav>
+  <div id="notices" aria-live="polite"></div>
+
+  <main>
+    <!-- Voice -->
+    <section class="page" id="page-voice" role="tabpanel" aria-labelledby="tab-voice" hidden>
+      <div class="scroll">
+        <div id="shelf" class="shelf" role="group" aria-label="Your voices"></div>
+        <div id="basics" class="block"></div>
+        <h2>Effects</h2>
+        <div id="tiles" class="tiles"></div>
+        <div id="detail" class="block detail"></div>
+      </div>
+      <div class="bar">
+        <div class="row">
+          <button id="hear" class="mine"><span class="icon" aria-hidden="true"></span><span class="text">Hear it</span></button>
+          <input id="previewText" aria-label="Line to try the voice with" maxlength="300">
+          <label class="check"><input type="checkbox" id="loop"> Keep repeating</label>
+        </div>
+        <div class="row">
+          <p id="voiceState"></p>
+          <button id="undoVoice">Undo</button>
+          <button id="saveVoice">Save</button>
+          <button id="useVoice" class="live">Use on stream</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chat -->
+    <section class="page" id="page-chat" role="tabpanel" aria-labelledby="tab-chat" hidden>
+      <div id="log" class="scroll" tabindex="0" aria-label="Chat and answers"></div>
+      <div class="bar">
+        <p id="queue" hidden></p>
+        <form id="testForm" class="row">
+          <input id="testName" aria-label="Name" placeholder="Name" maxlength="40">
+          <input id="testText" aria-label="Test message" placeholder="Try a message, as if you were in chat" maxlength="300">
+          <button>Send</button>
+        </form>
+        <label class="check"><input type="checkbox" id="details"> Show technical messages</label>
+      </div>
+    </section>
+
+    <!-- Moves -->
+    <section class="page" id="page-moves" role="tabpanel" aria-labelledby="tab-moves" hidden>
+      <div class="scroll" id="moves">
+        <h2>Feelings</h2>
+        <p class="hint">Every message sets one off by itself. Press one to show it on stream.</p>
+        <div class="grid" id="feelings"></div>
+      </div>
+    </section>
+
+    <!-- Memory -->
+    <section class="page" id="page-memory" role="tabpanel" aria-labelledby="tab-memory" hidden>
+      <div class="scroll"><ul id="memories"></ul></div>
+      <div class="bar">
+        <form id="memForm" class="row">
+          <input id="memText" aria-label="New memory" placeholder="Something to always remember" maxlength="400">
+          <button>Remember</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="page" id="page-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+      <div class="scroll settings">
+        <div class="block" id="answering">
+          <h2>Answering</h2>
+          <div class="pair choice" role="radiogroup" aria-label="What answers are based on">
+            <button role="radio" data-mode="rag"><b>Knows your chats</b><span id="historyState">Looks things up in your old messages</span></button>
+            <button role="radio" data-mode="raw"><b>Just the persona</b><span>Doesn't look anything up</span></button>
+          </div>
+        </div>
+        <div class="block" id="quiet"><h2>When chat is quiet</h2></div>
+        <div class="block">
+          <h2>Look of this page</h2>
+          <div class="looks" role="radiogroup" aria-label="Look of this page">
+            <button role="radio" data-look="snow"><i></i>Snowy night</button>
+            <button role="radio" data-look="morning"><i></i>Sunday morning</button>
+            <button role="radio" data-look="plain"><i></i>Plain dark</button>
+          </div>
+        </div>
+        <div class="block">
+          <h2>Fix things</h2>
+          <div class="fix"><button id="reloadAvatar">Reload the avatar</button><p class="hint">If it's stuck or missing in OBS.</p></div>
+          <div class="fix"><button id="reloadFilter">Reload never-say list</button><p class="hint">After editing filter_words.txt.</p></div>
+          <p class="hint" id="model"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="saveDialog">
+  <form method="dialog">
+    <h2>Save this voice</h2>
+    <label>Name <input id="saveName" maxlength="40" autocomplete="off"></label>
+    <div class="row end">
+      <button value="cancel" formnovalidate>Cancel</button>
+      <button value="new" id="saveNew">Save as new</button>
+      <button value="over" id="saveOver">Save changes</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="/web/control.js"></script>
+</body>
+</html>
